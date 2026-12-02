@@ -171,11 +171,7 @@ final class MywpControllerModuleLockout extends MywpControllerAbstractModule {
       'timestamp' => current_time( 'timestamp' )
     );
 
-    if( ! empty( $setting_data['expire_timeout'] ) ) {
-
-      self::$remote_ip = MywpLockoutApi::get_remote_ip();
-
-    }
+    self::$remote_ip = MywpLockoutApi::get_remote_ip();
 
     $is_lockout = apply_filters( 'mywp_lockout_is_lockout' , false );
 
@@ -223,6 +219,8 @@ final class MywpControllerModuleLockout extends MywpControllerAbstractModule {
 
   public static function do_lockedout() {
 
+    $called_text = sprintf( '%s::%s()' , __CLASS__ , __FUNCTION__ );
+
     do_action( 'mywp_lockout_do_lockout' );
 
     add_filter( 'mywp_lockout_do_lockout_content' , 'wptexturize' );
@@ -231,19 +229,39 @@ final class MywpControllerModuleLockout extends MywpControllerAbstractModule {
     add_filter( 'mywp_lockout_do_lockout_content' , 'shortcode_unautop' );
     add_filter( 'mywp_lockout_do_lockout_content' , 'prepend_attachment' );
 
-    $lockout_header = 'HTTP/1.1 403 Forbidden';
+    $lockout_status_code = 403;
 
-    $lockout_header = apply_filters( 'mywp_lockout_do_lockout_header' , $lockout_header );
+    $lockout_status_code = apply_filters( 'mywp_lockout_do_lockout_status_code' , $lockout_status_code );
 
-    if( ! empty( $lockout_header ) ) {
+    if( empty( $lockout_status_code ) ) {
 
-      header( $lockout_header );
+      MywpHelper::error_not_found_message( '$lockout_status_code' , $called_text );
+
+      return false;
 
     }
 
+    status_header( $lockout_status_code );
+
     $lockout_content = apply_filters( 'mywp_lockout_do_lockout_content' , MywpLockoutApi::get_lockout_content() );
 
-    echo wp_kses_post( $lockout_content );
+    if( MywpHelper::is_doing( 'rest' ) ) {
+
+      $rest_result = array(
+        'code' => 'lockout',
+        'message' => wp_strip_all_tags( $lockout_content ),
+        'data' => array(
+          'status' => $lockout_status_code,
+        ),
+      );
+
+      wp_send_json( $rest_result , $lockout_status_code );
+
+    } else {
+
+      echo wp_kses_post( $lockout_content );
+
+    }
 
     exit;
 
@@ -468,6 +486,14 @@ final class MywpControllerModuleLockout extends MywpControllerAbstractModule {
     }
 
     self::$input_fields = self::mask_input_fields( array( 'login_name' => $login['name'] , 'password' => $login['password'] ) );
+
+    if( MywpLockoutApi::is_weak_login_name( $login['name'] ) ) {
+
+      self::set_lockout_remote_data( array( 'reason' => 'Weak login name' , 'input_fields' => self::$input_fields ) );
+
+      return true;
+
+    }
 
     if( MywpLockoutApi::is_weak_password( $login['password'] , $login['name'] ) ) {
 

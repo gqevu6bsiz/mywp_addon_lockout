@@ -17,8 +17,10 @@ final class MywpLockoutList {
       '!qaz1qaz',
       '!qazxsw',
       '@dm',
+      '@StableExploitt',
       '{nigoL}',
       sprintf( '[login]%s' , date( 'Y' ) ),
+      '%USER%2025',
 
       '0x1999',
       '1{nigoL}',
@@ -62,6 +64,7 @@ final class MywpLockoutList {
       'banana',
       'blogadmin',
       'blogging',
+      'Bot@123456',
       'brunarice',
       'business',
 
@@ -141,16 +144,18 @@ final class MywpLockoutList {
       'monkey',
       'myname',
 
-
       'NULL',
 
+      'office365',
       'oliver',
       'operator',
       'oshibe',
 
       'p@$$w0rd',
+      'p@assw0rd',
       'p@ssw0rd',
       'P@ssword',
+      'p455w0rd',
       'pa$$word',
       'paradise',
       'parisdenoia',
@@ -175,11 +180,14 @@ final class MywpLockoutList {
       'qwsxza',
       'qwertyuiop',
 
+      'r007p455w0rd',
+      'r007pas5w0rd',
       'realmadrid',
       'redaktion',
       'ricsky789..',
       'root',
 
+      'S3cur1ty',
       'sadmin',
       'secret',
       'shadow',
@@ -295,6 +303,8 @@ final class MywpLockoutList {
       'wachtwoord',
       'web',
       'webmaster',
+      'welcome123',
+      'Welcome@2026',
       'west',
       'westside',
       'whatever',
@@ -306,6 +316,7 @@ final class MywpLockoutList {
       'wiesenhof',
       'wolf',
       'women',
+      'wordpress123',
       'work',
       'wpadmin',
       'wpengine',
@@ -396,16 +407,169 @@ final class MywpLockoutList {
 
   }
 
+  public static function get_weak_login_name_list() {
+
+    $weak_login_name_list = array(
+
+      '12345678',
+      '123456789',
+
+      'ad2min',
+      'adm1n',
+      'admin@wordpress.com',
+      'admin_demouser1',
+      'admin_rolax',
+      'adminbockup',
+      'administrato',
+      'administratoir',
+      'administrator1',
+      'administrator1@wordpress.com',
+      'Administrarot',
+      'adminkelp',
+      'Adminroot',
+      'adminus',
+      'adminuser',
+      'adminwp',
+      'aios',
+      'archive_client',
+      'archive_profile',
+      'archive_user',
+      'articles_feed',
+      'articlesuse',
+      'archivepanel',
+      'auditwpmedia',
+
+      'backupsystems',
+      'bapaksaya',
+      'Beary',
+      'blog_table',
+      'bot',
+      'bury',
+
+      'cmseditor',
+
+      'datafastproxiespx01',
+      'dev_client',
+      'dev_table',
+
+      'etomidetka',
+
+      'firstplatoon',
+      'foryourChristmas',
+
+      'infodash',
+      'inforena',
+      'isbs',
+      'it-team',
+      'itsme',
+
+      'johnelouter',
+
+      'kacak',
+      'kobieta',
+      'Komandor',
+
+      'Icemanaman',
+      'letmeseehaha',
+
+      'main_option',
+      'main_panel',
+      'mainhack',
+      'Marco',
+      'maxoverstend',
+      'medusa',
+      'metalmaxrs',
+      'moholo',
+      'modular',
+      'mr_admin',
+
+      'news_panel',
+      'newadmin',
+
+      'orangecarphuket.com',
+
+      'pgslot',
+      'prv8logs',
+
+      'reseller-webmaster',
+      'rouptin',
+
+      'seomanager2026',
+      'site_admin',
+      'sopcadmin',
+      'stadmin',
+      'supe1user10',
+      'stablexploit2025',
+      'sys_halo',
+      'sys_maint',
+      'system_check',
+
+      'testing',
+      'theadmin',
+      'topchecker',
+      'trumpweiss',
+
+      'wadminw@wordpress.com',
+      'webadmint',
+      'wertuslash',
+      'WhoAdminKnows',
+      'wordpress',
+      'wordpress_administrator',
+      'wordpresscore',
+      'wordpresslicensed',
+      'wpadmin-test',
+      'wpadminerlzp',
+      'wpadminns',
+      'wpadminnst',
+      'wpapitest',
+      'wpapitestt',
+      'wp-support-openai-env',
+      'wp-systemer',
+      'wp-user',
+      'wp_client',
+      'wp_default_admin',
+      'wp_feed',
+      'wp_rest_api',
+      'wp_service_OVA',
+      'wp_sys_manager',
+      'wp_update',
+      'wpclient',
+      'wpcore',
+      'wpenginebot',
+      'wphiddenbot',
+      'wplogin',
+      'wpsupport',
+      'wpupdatecore',
+      'wpuser',
+      'wpx_admn1n',
+      'wpx_sysadmin',
+      'www.xmc.pl',
+      'wxadmin',
+
+      'XRumerTest',
+
+    );
+
+    $weak_login_name_list = apply_filters( 'mywp_lockout_weak_login_name_list' , $weak_login_name_list );
+
+    return $weak_login_name_list;
+
+  }
+
   public static function get_denylist_action_value_list() {
 
     $denylist_action_value_list = array(
 
+      'abc_booking_getBookingResult',
       'ae-sync-user',
       'async_litespeed',
+      'ays_sccp_results_export_file',
 
+      'beplus_import_pack_install_plugin',
       'br-aapf-setup',
 
       'captainform_new_users_connect',
+      'ced_rnx_return_upload_files',
       'cs_employer_ajax_profile',
       'cs_reset_pass',
 
@@ -418,9 +582,12 @@ final class MywpLockoutList {
       'epsilon_framework_ajax_action',
       'extensive_vc_init_shortcode_pagination',
 
+      'fc_ajax_call',
       'flatsome_load_instagram',
       'fusion_form_update_view',
+      'fusion_get_widget_markup',
 
+      'hc_ajax_save_option',
       'htmega_ajax_register',
 
       'inpost_gallery_get_gallery',
@@ -433,6 +600,7 @@ final class MywpLockoutList {
       'jsticket_ajax',
 
       'kb_process_advanced_form_submit',
+      'kbd_cron_process',
       'kiwi_social_share_get_option',
       'kiwi_social_share_set_option',
 
@@ -446,8 +614,12 @@ final class MywpLockoutList {
       'mk_check_filemanager_php_syntax',
 
       'nf_ajax_submit',
+      'nf_fu_get_new_nonce',
+
+      'orddd_import',
 
       'p3dlite_handle_upload',
+      'pods_admin',
       'porte_plume_previsu',
       'pp_ajax_signup',
       'ppom_upload_file',
@@ -460,9 +632,12 @@ final class MywpLockoutList {
       'shopp_upload_file',
       'showbiz_ajax_action',
       'sif_upload_file',
+      'sneeit_articles_pagination',
       'startklar_drop_zone_upload_process',
       'stm_listing_profile_edit',
       'stm_lms_register',
+      'super_create_nonce',
+      'super_submit_form',
 
       'tb_optin_subscribe',
       'td_ajax_fb_login_get_credentials',
@@ -487,7 +662,10 @@ final class MywpLockoutList {
       'wccs_upload_file_func',
       'wcfm_login_popup_submit',
       'welcome_screen_ajax_callback',
+      'wfmw_upload_file',
       'wp_ajax_rsvp-form',
+      'wp_freeio_ajax_register',
+      'wdpsso_step1',
       'wpfm_save_file_data',
       'wpgdprc_process_action',
       'wpim_manage_settings',
@@ -631,6 +809,8 @@ final class MywpLockoutList {
 
       'คาสิโนออน์',
       'เว็บสล็อต',
+
+      '<>Image().src=\"',
 
     );
 
@@ -906,6 +1086,8 @@ final class MywpLockoutList {
       '{customerDownloadableProducts { ',
       '{endif-A}',
       '{{interactsh-url}}',
+      '../../../',
+      '../../.env',
       '../../etc',
       '../../tmp',
       '../../usr',
@@ -930,6 +1112,9 @@ final class MywpLockoutList {
       '|rev\0.zip',
       '??????????',
       '?jdyscene=chat',
+      ' AND EXTRACTVALUE(',
+      ' AND UPDATEXML(',
+      ' OR \'',
       ' ORDER BY ',
       ' print chr(',
 
@@ -958,6 +1143,7 @@ final class MywpLockoutList {
 
       'fb_pdf\\\'',
       'fgdfgdf',
+      'file:///',
       'file_get_contents(',
       'file_put_contents(',
       'fn_sqlvarbasetostr(',
@@ -1030,6 +1216,8 @@ final class MywpLockoutList {
 
       'ymwears.cn',
 
+      'zoccer-casino-bonus-guide',
+
     );
 
     $denylist_get_data_find_value_list = apply_filters( 'mywp_lockout_denylist_get_data_find_value_list' , $denylist_get_data_find_value_list );
@@ -1043,6 +1231,7 @@ final class MywpLockoutList {
     $denylist_post_data_name_list = array(
 
       '$config',
+      '_drupal_ajax',
       '_ning_upload_image',
 
       'asavsdvds',
@@ -1081,6 +1270,8 @@ final class MywpLockoutList {
   public static function get_denylist_post_data_value_list() {
 
     $denylist_post_data_value_list = array(
+
+      '//evil.com',
 
       '88slotgame.com',
 
@@ -1125,6 +1316,8 @@ final class MywpLockoutList {
   public static function get_denylist_post_data_name_value_list() {
 
     $denylist_post_data_name_value_list = array(
+
+      'need_fuck' => 'yes',
 
       'pf' => 'hrehnrhknvor',
 
@@ -1181,6 +1374,7 @@ final class MywpLockoutList {
 
       '; exec master.dbo.xp_dirtree',
       ';eval',
+      '../proc/',
       '.php#.jpg',
       '[nd_booking_option_value]',
       '[nd_donations_option_value]',
@@ -1190,10 +1384,30 @@ final class MywpLockoutList {
       '[nd_stats_value_import_settings]',
       '[nd_stats_option_value]',
       '[nd_travel_option_value]',
-      ' -e /bin/sh',
       '>>>>>>>>>>',
-
+      ' -e /bin/sh',
+      ' shell_exec',
       '-1 union select',
+      '+UNION+ALL+SELECT',
+      '+UNION+SELECT',
+      '+UnIoN/**/ALL',
+      '+UNION/**/ALL',
+      '+UNION/**/SELECT',
+      ').execSync(',
+      ') AND 1',
+      ') OR (',
+      ')+OR+',
+      ')+UNION/**',
+      ',shell=True',
+      '%20UNION%20SELECT%20',
+      '%29+OR+%28',
+      '%29+UNION+SELECT',
+      '%29+UNION%2F',
+      '%29%20AND%20%28',
+      '%29%20AND%201',
+      '%29%20OR%20%28',
+      '%29%20OR%201%3D1',
+      '%3D0%20UNION%20ALL%20SELECT',
 
       '234234234234',
 
@@ -1211,15 +1425,21 @@ final class MywpLockoutList {
       'Casino Consumers',
       'Casino online',
       'Casino Player',
+      'CAST%28%28SELECT+',
+      'cat /proc/self/environ',
       'cialis ',
 
       'die(',
       'delta 8 CBD',
 
+      'evil.tld',
+      'exec(\'cat ',
+
       'finasteride ',
       'fromCharCode',
 
       'GameSlot',
+      'Gaming Services Marketplace',
 
       'h-t-t-p-s(:)',
       'hererfees.txt',
@@ -1240,9 +1460,12 @@ final class MywpLockoutList {
 
       'Negative SEO Services',
 
+      'online casino games',
+
       'priligy',
 
-      ' shell_exec',
+      'SELECT+CASE+WHEN+%28',
+      'seven casino',
       'SLOT ONLINE ',
       'slotbet',
       'slotcomment.com',
@@ -1252,6 +1475,7 @@ final class MywpLockoutList {
       'trazodone oral suspension',
 
       'UNION SELECT ',
+      'UNION ALL SELECT ',
 
       'wp_ajax_try_2020_v2',
 
@@ -1286,7 +1510,13 @@ final class MywpLockoutList {
   public static function get_denylist_file_data_value_list() {
 
     $denylist_file_data_value_list = array(
+
+      'exp.json',
+
       'RxRpytrd.ph$p',
+
+      'server.mjs',
+
     );
 
     $denylist_file_data_value_list = apply_filters( 'mywp_lockout_denylist_file_data_value_list' , $denylist_file_data_value_list );

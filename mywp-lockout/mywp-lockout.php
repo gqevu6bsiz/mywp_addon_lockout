@@ -3,12 +3,12 @@
 Plugin Name: My WP Add-on Lockout
 Plugin URI: https://mywpcustomize.com/add_ons/my-wp-add-on-lockout/
 Description: My WP Add-on Lockout is blocks to specific requests and weak login passwords.
-Version: 1.12.3
+Version: 1.13.0
 Author: gqevu6bsiz
 Author URI: https://mywpcustomize.com
 Text Domain: mywp-lockout
 Domain Path: /languages
-My WP Test working: 1.28
+My WP Test working: 1.29
 */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -31,7 +31,7 @@ final class MywpLockout {
   private static function define_constants() {
 
     define( 'MYWP_LOCKOUT_NAME' , 'My WP Add-On Lockout' );
-    define( 'MYWP_LOCKOUT_VERSION' , '1.12.3' );
+    define( 'MYWP_LOCKOUT_VERSION' , '1.13.0' );
     define( 'MYWP_LOCKOUT_PLUGIN_FILE' , __FILE__ );
     define( 'MYWP_LOCKOUT_PLUGIN_BASENAME' , plugin_basename( MYWP_LOCKOUT_PLUGIN_FILE ) );
     define( 'MYWP_LOCKOUT_PLUGIN_DIRNAME' , dirname( MYWP_LOCKOUT_PLUGIN_BASENAME ) );
@@ -91,6 +91,7 @@ final class MywpLockout {
 
     $includes['lockout_frontend_archive'] = $dir . 'mywp.controller.module.frontend-archive.php';
     $includes['lockout_frontend_comment'] = $dir . 'mywp.controller.module.frontend-comment.php';
+    $includes['lockout_site_rest_api']    = $dir . 'mywp.controller.module.site.rest-api.php';
     $includes['lockout_main_general']     = $dir . 'mywp.controller.module.main.general.php';
     $includes['lockout_setting']          = $dir . 'mywp.controller.module.lockout.php';
     $includes['lockout_validate']         = $dir . 'mywp.controller.module.validate.php';

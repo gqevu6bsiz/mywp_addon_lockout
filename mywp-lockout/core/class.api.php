@@ -255,6 +255,26 @@ final class MywpLockoutApi {
 
   }
 
+  public static function is_weak_login_name( $user_name = false ) {
+
+    if( $user_name === false ) {
+
+      return false;
+
+    }
+
+    $weak_login_name_list = MywpLockoutList::get_weak_login_name_list();
+
+    if( in_array( (string) $user_name , $weak_login_name_list , true ) ) {
+
+      return true;
+
+    }
+
+    return false;
+
+  }
+
   public static function is_denylist_action_data( $request_data = false ) {
 
     if( empty( $request_data['action'] ) ) {
